@@ -1,0 +1,84 @@
+{
+  "assistantDisclosure": "I'm an automated assistant for Gift of Sail. I answer from Waikiki Yacht Club's approved questions. I can't take payment, choose a lesson date, or see whether an order was paid.",
+  "unknownAnswer": "I don't have that in the approved answers. Our team will confirm.",
+  "items": [
+    {
+      "id": "what-is-it",
+      "question": "What is Gift of Sail?",
+      "keywords": ["what is the gift", "what am i buying", "what is gift of sail", "what is this", "introductory lesson", "three-hour", "three hour", "what do i get"],
+      "answer": "Gift of Sail is a three-hour introductory sailing lesson at Waikiki Yacht Club in Honolulu. No membership is required. One certificate covers up to 5 people. The all-in price is $600 + tax. You give a certificate. The recipient arranges the lesson date later with the sailing team. Call (808) 753-3364 to order or ask a question."
+    },
+    {
+      "id": "not-a-trip",
+      "question": "Is this a sightseeing trip?",
+      "keywords": ["sightseeing", "boat tour", "just a sail"],
+      "answer": "No. This gift is a three-hour introductory sailing lesson. It is a lesson, not a sightseeing trip."
+    },
+    {
+      "id": "no-date-at-purchase",
+      "question": "Do I pick a sailing date when I buy?",
+      "keywords": ["pick a date", "choose a date", "select a date", "date when i buy", "date at checkout", "do i have to pick", "schedule when i buy", "no date"],
+      "answer": "No. The gift does not include a sailing date. You are not asked to choose one. After you give the certificate, the recipient arranges an available date with the sailing team."
+    },
+    {
+      "id": "how-it-works",
+      "question": "How does the gift work?",
+      "keywords": ["how does it work", "how it works", "how do i gift", "steps", "certificate then"],
+      "answer": "You request or buy the three-hour introductory lesson, receive a certificate by email or print, and give it when you are ready. The recipient then schedules the lesson with the sailing team. A sailing date is not chosen at purchase."
+    },
+    {
+      "id": "included",
+      "question": "What is included?",
+      "keywords": ["included", "what do they get", "what's included", "what is included", "come with"],
+      "answer": "A three-hour introductory sailing lesson at Waikiki Yacht Club. No membership is required. One certificate covers up to 5 people. The all-in price is $600 + tax. You also get a certificate you can email or print, and the recipient schedules the lesson later. Weather and refund terms are not confirmed on this page yet. Our team will confirm those before payment."
+    },
+    {
+      "id": "price",
+      "question": "What does it cost?",
+      "keywords": ["price", "cost", "how much", "tbd", "expensive", "fee"],
+      "answer": "The all-in price for the three-hour introductory sailing lesson is $600 + tax."
+    },
+    {
+      "id": "who",
+      "question": "Who can use the gift?",
+      "keywords": ["who can", "who is it for", "eligibility", "redeem", "member", "membership", "non-member", "nonmember", "who qualifies", "public"],
+      "answer": "No membership is required. Gift of Sail is open to club members and to the public. One certificate covers up to 5 people for the three-hour introductory sailing lesson. Adult classes and youth sailing are separate programs with their own registration."
+    },
+    {
+      "id": "how-many",
+      "question": "How many people does one certificate cover?",
+      "keywords": ["how many people", "how many sailors", "party size", "group size", "covers", "one person", "for two"],
+      "answer": "One Gift of Sail certificate covers up to 5 people for the three-hour introductory sailing lesson."
+    },
+    {
+      "id": "delivery",
+      "question": "How and when does the certificate arrive?",
+      "keywords": ["certificate arrive", "email or print", "delivery", "when does it arrive", "how do i receive", "printed", "e-mail", "email the certificate"],
+      "answer": "You can ask for the certificate by email or as a version you can print. You give it when you are ready. Until payment is open, this page sends a request to the club desk. That request is not a paid order, and delivery timing is confirmed by the desk."
+    },
+    {
+      "id": "terms",
+      "question": "What are the terms?",
+      "keywords": ["terms", "expiration", "expire", "transfer", "blackout", "policy", "cancel", "cancellation"],
+      "answer": "Weather, rescheduling, refund, transfer, and expiration terms are not published on this page yet. Our team will confirm them before payment. I can't promise a refund or a new date."
+    },
+    {
+      "id": "regular-class",
+      "question": "I want a class for myself",
+      "keywords": ["for myself", "learn to sail yourself", "adult sailing", "regular class", "january class", "my own class", "sign up for class", "youth sailing"],
+      "answer": "Classes for yourself are separate from this gift. See the adult sailing program at waikikiyachtclub.com/adult-sailing-lessons for confirmed sessions, cost, and requirements. Youth sailing has its own registration. Don't use the gift form to enroll in a class."
+    },
+    {
+      "id": "where",
+      "question": "Where is Waikiki Yacht Club?",
+      "keywords": ["address", "where is", "where are you", "location", "phone", "call", "email the club", "directions"],
+      "answer": "Call (808) 753-3364 to order Gift of Sail or ask a question. Waikiki Yacht Club is at 1599 Ala Moana Blvd, Honolulu, HI 96814. The club desk phone is (808) 955-4405 and the desk email is wyc@waikikiyachtclub.com. The sailing team email published on the club site is adultsailing@waikikiyachtclub.com."
+    },
+    {
+      "id": "payment-how",
+      "question": "How do I pay?",
+      "keywords": ["how do i pay", "how to pay", "checkout", "stripe", "credit card", "pay now", "purchase"],
+      "answer": "This page does not collect card numbers. Until a hosted checkout link is connected, use Request your gift certificate or call (808) 753-3364 to order. The email request does not take payment. When checkout is open, card payment happens on the hosted payment page, not in this chat."
+    }
+  ]
+}

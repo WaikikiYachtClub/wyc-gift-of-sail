@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a gift certificate | Gift of Sail | Waikiki Yacht Club</title>
+  <meta name="description" content="Request a Gift of Sail certificate for a three-hour introductory sailing lesson at Waikiki Yacht Club. No sailing date is chosen. Payment is not taken on this page.">
+  <meta property="og:title" content="Request a Gift of Sail certificate">
+  <meta property="og:description" content="A three-hour introductory sailing lesson. Certificate by email or print. The recipient schedules later.">
+  <meta property="og:image" content="assets/images/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Request a Gift of Sail certificate">
+  <meta name="twitter:description" content="Three-hour introductory sailing lesson at Waikiki Yacht Club. Price TBD until the club confirms it.">
+  <meta name="twitter:image" content="assets/images/hero.jpg">
+  <meta name="theme-color" content="#102033">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SportsClub", "LocalBusiness"],
+    "name": "Waikiki Yacht Club",
+    "url": "https://www.waikikiyachtclub.com",
+    "telephone": "+1-808-955-4405",
+    "email": "wyc@waikikiyachtclub.com",
+    "image": "https://www.waikikiyachtclub.com/documents/20124/42168/logo.png",
+    "logo": "https://www.waikikiyachtclub.com/documents/20124/42168/logo.png",
+    "sport": "Sailing",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1599 Ala Moana Blvd",
+      "addressLocality": "Honolulu",
+      "addressRegion": "HI",
+      "postalCode": "96814",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Waikiki Yacht Club, Gift of Sail home">
+      <img class="brand__burgee" src="assets/images/burgee.png" alt="" width="266" height="184">
+      <img class="brand__word" src="assets/images/wordmark.png" alt="" width="327" height="81">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Gift of Sail">
+      <a href="index.html">The gift</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#questions">Questions</a>
+      <a href="learn.html">Learn to sail</a>
+      <a class="header-cta" href="#gift-form" data-track="cta" data-track-location="header">Gift a sailing lesson</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Waikiki Yacht Club / Gift of Sail</p>
+        <h1>Gift a sailing lesson.</h1>
+        <p class="lede">A three-hour introductory sailing lesson in Honolulu. One certificate covers up to 5 people. No membership required. You do not choose a sailing date. Price: <strong data-price>$600 + tax</strong>.</p>
+        <p class="lede"><a data-gift-tel href="tel:+18087533364">Call to order or ask questions: <span data-gift-phone>(808) 753-3364</span></a></p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="checkout-title">
+      <div class="wrap">
+        <h2 id="checkout-title" class="visually-hidden">Certificate request</h2>
+        <div class="checkout-layout">
+          <form class="checkout-card" id="gift-form" novalidate>
+            <p class="mode-note" id="checkout-mode">Payment is not open on this page. Request your gift certificate emails the club desk. It does not take payment and it does not reserve a lesson date.</p>
+            <div class="form-grid">
+              <div>
+                <label for="buyer_name">Your name</label>
+                <input id="buyer_name" name="buyer_name" type="text" autocomplete="name" required maxlength="80">
+                <p class="error" data-error-for="buyer_name"></p>
+              </div>
+              <div>
+                <label for="buyer_email">Your email</label>
+                <input id="buyer_email" name="buyer_email" type="email" autocomplete="email" required maxlength="120">
+                <p class="error" data-error-for="buyer_email"></p>
+              </div>
+              <div>
+                <label for="recipient_name">Recipient’s name</label>
+                <input id="recipient_name" name="recipient_name" type="text" autocomplete="off" required maxlength="80">
+                <p class="error" data-error-for="recipient_name"></p>
+              </div>
+              <div>
+                <label for="gift_message">Gift message <span class="hint">(optional)</span></label>
+                <textarea id="gift_message" name="gift_message" maxlength="500"></textarea>
+              </div>
+              <fieldset>
+                <legend>How should the certificate be delivered?</legend>
+                <div class="choices">
+                  <label><input type="radio" name="delivery" value="email" required> Email it to me</label>
+                  <label><input type="radio" name="delivery" value="print"> I’ll print it</label>
+                </div>
+                <p class="error" data-error-for="delivery"></p>
+              </fieldset>
+              <div>
+                <label for="quantity">Quantity</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric" required>
+                <p class="hint">For more than 10, call <a data-gift-tel href="tel:+18087533364"><span data-gift-phone>(808) 753-3364</span></a>.</p>
+                <p class="error" data-error-for="quantity"></p>
+              </div>
+              <div class="form-actions">
+                <button class="button" id="gift-submit" type="submit">Request your gift certificate</button>
+              </div>
+              <p class="hint">Card numbers are never entered on this page. When a Stripe Payment Link is added in <code>js/config.js</code>, this button can continue to that hosted checkout instead.</p>
+            </div>
+            <div id="checkout-status" tabindex="-1" hidden></div>
+          </form>
+          <aside class="checkout-aside">
+            <p class="eyebrow">The gift</p>
+            <h3>Three hours on the water, on a day they choose.</h3>
+            <ol>
+              <li>You request the certificate.</li>
+              <li>You give it by email or in print.</li>
+              <li>They schedule the lesson with the sailing team.</li>
+            </ol>
+            <p>Price: <strong data-price>$600 + tax</strong>. One certificate covers up to 5 people. No membership required. <a href="index.html#terms">Terms TBD</a> for weather, refunds, and transfers.</p>
+            <p>William L., on Google: “Relaxed vibe, good people, great events, and excellent staff!” <a href="https://www.google.com/maps/search/?api=1&amp;query=Waikiki+Yacht+Club+1599+Ala+Moana+Blvd+Honolulu+HI+96814">Read the source</a>.</p>
+            <p>Call to order or ask questions: <a data-gift-tel href="tel:+18087533364"><span data-gift-phone>(808) 753-3364</span></a></p>
+            <p>Club desk: <a data-tel href="tel:+18089554405"><span data-club-phone>(808) 955-4405</span></a><br>
+            <a data-mail href="mailto:wyc@waikikiyachtclub.com"><span data-club-email>wyc@waikikiyachtclub.com</span></a></p>
+            <p>Waikiki Yacht Club<br>1599 Ala Moana Blvd<br>Honolulu, HI 96814</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <img class="footer-burgee" src="assets/images/burgee.png" alt="" width="266" height="184">
+      <div>
+        <p><strong>Waikiki Yacht Club</strong></p>
+        <p>1599 Ala Moana Blvd, Honolulu, HI 96814</p>
+        <p><a data-tel href="tel:+18089554405">(808) 955-4405</a> · <a data-mail href="mailto:wyc@waikikiyachtclub.com">wyc@waikikiyachtclub.com</a></p>
+        <p class="fine">This form requests a certificate. It does not charge a card and it does not hold a lesson date.</p>
+        <p class="fine"><a href="index.html">Gift page</a> · <a href="learn.html">Learn to sail yourself</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="button" href="#gift-form" data-track="cta" data-track-location="sticky">Gift a sailing lesson</a>
+    <p class="price-pill"><span data-price>$600 + tax</span></p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utm.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/voice-match.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/voice.js"></script>
+</body>
+</html>
