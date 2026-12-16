@@ -19,7 +19,7 @@
     if (stripeReady) {
       modeNote.textContent = "Card payment happens on the club’s hosted checkout page. This form does not collect a card number. Email the gift details to the desk so the certificate can be matched to the payment.";
     } else {
-      modeNote.textContent = "Payment is not open on this page. Request your gift certificate emails the club desk. It does not take payment and it does not reserve a lesson date.";
+      modeNote.textContent = "Payment is not open on this page. Request your gift certificate emails the club. It does not take payment and it does not reserve a lesson date.";
     }
   }
 
@@ -57,126 +57,115 @@
     return ok;
   }
 
-  function payload() {
-    var delivery = form.querySelector("input[name='delivery']:checked");
-    return {
-      buyerName: form.buyer_name.value.trim(),
-      buyerEmail: form.buyer_email.value.trim(),
-      recipientName: form.recipient_name.value.trim(),
-      message: form.gift_message.value.trim(),
-      delivery: delivery ? delivery.value : "",
-      quantity: String(Number(form.quantity.value))
+  function labelText(input) {
+    var label = form.querySelector("label[for='" + input.id + "']");
+    if (label) return label.textContent.replace(/\s+/g, " ").replace(/\(optional\)/i, "").trim();
+    if (input.name === "delivery") return "Certificate delivery";
+    return input.name;
+  }
+
+  function deliveryValue() {
+    var chosen = form.querySelector("input[name='delivery']:checked");
+    if (!chosen) return "";
+    return chosen.value === "print" ? "Print" : "Email";
+  }
+
+  function submissionFields() {
+    var fields = {
+      _subject: "Gift of Sail certificate request",
+      _template: "table",
+      _captcha: "false",
+      _honey: "",
+      _replyto: form.buyer_email.value.trim(),
+      email: form.buyer_email.value.trim()
     };
-  }
-
-  function requestBody(data) {
+    Array.prototype.forEach.call(form.elements, function (input) {
+      if (!input.name || input.disabled || input.type === "submit" || input.type === "button") return;
+      if (input.name.charAt(0) === "_") return;
+      if (input.type === "radio" && !input.checked) return;
+      var value = input.name === "delivery" ? deliveryValue() : String(input.value || "").trim();
+      fields[labelText(input)] = value || "(none)";
+    });
+    fields["Price shown on the page"] = config.PRICE_LABEL || "";
+    fields["Covers"] = "up to 5 people";
+    fields["Membership"] = "not required";
+    fields["Payment"] = stripeReady
+      ? "Hosted checkout is configured separately. No card number was collected on this page."
+      : "This is not a paid order. No card number was collected and no lesson date was chosen.";
     var utm = window.WYCUtm ? window.WYCUtm.load() : {};
-    var lines = [
-      "Gift of Sail certificate request",
-      "This is a request to the club desk. No card number was collected on the gift page.",
-      stripeReady ? "The buyer was also sent toward hosted checkout." : "Payment is not open on the gift page. This is not a paid order.",
-      "",
-      "Buyer name: " + data.buyerName,
-      "Buyer email: " + data.buyerEmail,
-      "Recipient name: " + data.recipientName,
-      "Quantity: " + data.quantity,
-      "Delivery: " + (data.delivery === "print" ? "Print" : "Email"),
-      "Gift message: " + (data.message || "(none)"),
-      "Price shown on the page: " + (config.PRICE_LABEL || "PRICE TBD"),
-      "Covers: up to 5 people",
-      "Membership: not required",
-      "Gift of Sail phone: " + (config.GIFT_PHONE_DISPLAY || "(808) 753-3364"),
-      "",
-      "Please confirm how the certificate will be delivered."
-    ];
-    var tags = window.WYCUtm ? window.WYCUtm.asLines(utm) : [];
-    if (tags.length) {
-      lines.push("");
-      lines.push("Campaign tags:");
-      tags.forEach(function (line) { lines.push(line); });
-    }
-    return lines.join("\n");
+    Object.keys(utm).forEach(function (key) {
+      if (utm[key]) fields[key] = utm[key];
+    });
+    return fields;
   }
 
-  function mailtoUrl(data) {
-    var subject = "Gift of Sail certificate request";
-    var body = requestBody(data);
-    return "mailto:" + config.CLUB_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  function phoneLink() {
+    var display = config.GIFT_PHONE_DISPLAY || "(808) 753-3364";
+    var tel = config.GIFT_PHONE_TEL || "+18087533364";
+    return "<a href='tel:" + tel + "'>" + display + "</a>";
   }
 
-  function stripeUrl(data) {
+  function stripeUrl() {
     var utm = window.WYCUtm ? window.WYCUtm.load() : {};
     var url = window.WYCUtm ? window.WYCUtm.appendToUrl(config.STRIPE_CHECKOUT_URL, utm) : config.STRIPE_CHECKOUT_URL;
     var parsed = new URL(url);
-    if (data.buyerEmail) parsed.searchParams.set("prefilled_email", data.buyerEmail);
+    if (form.buyer_email.value.trim()) parsed.searchParams.set("prefilled_email", form.buyer_email.value.trim());
     return parsed.toString();
   }
 
-  function showResult(data) {
-    var mail = mailtoUrl(data);
-    var tooLong = mail.length > 1800;
-    var html = "";
-    html += "<h3>Certificate request ready</h3>";
-    if (stripeReady) {
-      html += "<p>This continues to secure checkout for card payment. This page still has not charged anything. Email the gift details as well so the desk can issue the certificate. The hosted page may not ask for the recipient’s name.</p>";
-    } else {
-      html += "<p><strong>This is a request, not a payment.</strong> Nothing has been charged, and no lesson date is held. For a phone order, call (808) 753-3364.</p>";
-    }
-    html += "<pre class='request-preview'></pre>";
-    html += "<div class='form-actions'>";
-    if (!tooLong) {
-      html += "<a class='button' id='send-request' href='#'>Email this request to the club desk</a>";
-    } else {
-      html += "<p>This note is too long for an email link. Copy it and send it to " + config.CLUB_EMAIL + ".</p>";
-    }
-    html += "<button type='button' class='button button--ghost' id='copy-request'>Copy request</button>";
-    if (stripeReady) {
-      html += "<a class='button button--navy' id='stripe-continue' href='#'>Continue to secure checkout</a>";
-    }
-    html += "</div>";
+  function showMessage(title, html, offerStripe) {
     status.hidden = false;
-    status.innerHTML = html;
-    status.querySelector(".request-preview").textContent = requestBody(data);
-
-    var send = document.getElementById("send-request");
-    if (send) {
-      send.addEventListener("click", function (event) {
-        event.preventDefault();
-        if (window.WYCAnalytics) {
-          window.WYCAnalytics.track("request_email_opened", {
-            delivery: data.delivery,
-            quantity: Number(data.quantity),
-            stripe_ready: stripeReady
-          });
-        }
-        window.location.href = mail;
-      });
-    }
-    var copy = document.getElementById("copy-request");
-    if (copy) {
-      copy.addEventListener("click", function () {
-        var text = requestBody(data);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copy.textContent = "Copied";
-          });
-        }
-      });
-    }
-    var stripe = document.getElementById("stripe-continue");
-    if (stripe) {
-      stripe.addEventListener("click", function (event) {
-        event.preventDefault();
+    status.innerHTML = "<h3>" + title + "</h3>" + html;
+    if (offerStripe && stripeReady) {
+      var actions = document.createElement("div");
+      actions.className = "form-actions";
+      var link = document.createElement("a");
+      link.className = "button button--navy";
+      link.href = stripeUrl();
+      link.textContent = "Continue to secure checkout";
+      link.addEventListener("click", function () {
         if (window.WYCAnalytics) {
           window.WYCAnalytics.track("stripe_redirect", {
-            delivery: data.delivery,
-            quantity: Number(data.quantity)
+            delivery: deliveryValue() === "Print" ? "print" : "email",
+            quantity: Number(form.quantity.value)
           });
         }
-        window.location.href = stripeUrl(data);
       });
+      actions.appendChild(link);
+      status.appendChild(actions);
     }
     status.focus();
+  }
+
+  function showSuccess() {
+    showMessage(
+      "Request sent",
+      "<p><strong>Your gift certificate request was emailed to the club.</strong> This is not a payment, and no lesson date is held. The club will follow up at the email you entered.</p><p>To order by phone, call " + phoneLink() + ".</p>",
+      true
+    );
+  }
+
+  function showFailure() {
+    showMessage(
+      "We couldn’t send that email",
+      "<p>Nothing was charged, and no lesson date is held. Please call " + phoneLink() + " to order or ask a question.</p>",
+      false
+    );
+  }
+
+  function sendRequest() {
+    var orderEmail = config.ORDER_EMAIL || "aanderson@waikikiyachtclub.com";
+    var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(orderEmail);
+    return fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(submissionFields())
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; });
+    });
   }
 
   form.addEventListener("submit", function (event) {
@@ -186,14 +175,36 @@
       if (first) first.focus();
       return;
     }
-    var data = payload();
+    if (!submit || submit.disabled) return;
+    var originalLabel = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    var delivery = deliveryValue() === "Print" ? "print" : "email";
+    var quantity = Number(form.quantity.value);
     if (window.WYCAnalytics) {
       window.WYCAnalytics.track("gift_form_submit", {
-        delivery: data.delivery,
-        quantity: Number(data.quantity),
+        delivery: delivery,
+        quantity: quantity,
         stripe_ready: stripeReady
       });
     }
-    showResult(data);
+    sendRequest().then(function (data) {
+      var delivered = window.WYCEmail && window.WYCEmail.wasDelivered(data);
+      if (delivered) {
+        if (window.WYCAnalytics) window.WYCAnalytics.track("gift_request_emailed", { delivery: delivery, quantity: quantity });
+        showSuccess();
+        form.reset();
+        if (form.quantity) form.quantity.value = "1";
+      } else {
+        if (window.WYCAnalytics) window.WYCAnalytics.track("gift_request_email_failed", { delivery: delivery, quantity: quantity });
+        showFailure();
+      }
+    }).catch(function () {
+      if (window.WYCAnalytics) window.WYCAnalytics.track("gift_request_email_failed", { delivery: delivery, quantity: quantity });
+      showFailure();
+    }).then(function () {
+      submit.disabled = false;
+      submit.textContent = originalLabel;
+    });
   });
 })();

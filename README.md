@@ -11,3 +11,5 @@ Static site for the Gift of Sail certificate: a three-hour introductory sailing 
 | Learn to sail | https://waikikiyachtclub.github.io/wyc-gift-of-sail/learn.html |
 
 GitHub Pages serves this repository from the site root. Asset and page links are relative so they keep working under the `/wyc-gift-of-sail/` path.
+
+Requesting a certificate emails every field on the form to aanderson@waikikiyachtclub.com through FormSubmit. Stripe is still not connected, so the form does not take payment. The first submission sends Alex an Activate Form email. He clicks that link once. FormSubmit then delivers that request and later ones. Until he clicks it, the page tells the visitor to call (808) 753-3364.

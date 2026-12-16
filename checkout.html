@@ -81,6 +81,10 @@
                 <p class="error" data-error-for="buyer_email"></p>
               </div>
               <div>
+                <label for="buyer_phone">Your phone <span class="hint">(optional)</span></label>
+                <input id="buyer_phone" name="buyer_phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel">
+              </div>
+              <div>
                 <label for="recipient_name">Recipient’s name</label>
                 <input id="recipient_name" name="recipient_name" type="text" autocomplete="off" required maxlength="80">
                 <p class="error" data-error-for="recipient_name"></p>
@@ -108,7 +112,7 @@
               </div>
               <p class="hint">Card numbers are never entered on this page. When a Stripe Payment Link is added in <code>js/config.js</code>, this button can continue to that hosted checkout instead.</p>
             </div>
-            <div id="checkout-status" tabindex="-1" hidden></div>
+            <div id="checkout-status" tabindex="-1" role="status" hidden></div>
           </form>
           <aside class="checkout-aside">
             <p class="eyebrow">The gift</p>
@@ -153,6 +157,7 @@
   <script src="js/analytics.js"></script>
   <script src="js/voice-match.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/email-delivery.js"></script>
   <script src="js/checkout.js"></script>
   <script src="js/voice.js"></script>
 </body>
