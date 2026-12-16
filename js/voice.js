@@ -59,7 +59,7 @@
     "<button type='button' class='voice-mic' id='voice-mic' aria-pressed='false'>Speak</button>",
     "<button type='submit' class='button button--small'>Send</button>",
     "</form>",
-    "<p class='voice-footnote'>Call to order or ask questions: <a data-gift-tel href='tel:+18087533364'><span data-gift-phone>(808) 753-3364</span></a> · <a data-mail href='mailto:wyc@waikikiyachtclub.com'>wyc@waikikiyachtclub.com</a></p>"
+    "<p class='voice-footnote'>Contact the Foundation at <a data-gift-tel href='tel:+18088299132'><span data-gift-phone>(808) 829-9132</span></a> · <a data-mail href='mailto:wyc@waikikiyachtclub.com'>wyc@waikikiyachtclub.com</a></p>"
   ].join("");
 
   document.body.appendChild(launcher);
@@ -90,7 +90,7 @@
 
   function contacts() {
     return {
-      phoneDisplay: config.GIFT_PHONE_DISPLAY || "(808) 753-3364",
+      phoneDisplay: config.GIFT_PHONE_DISPLAY || "(808) 829-9132",
       email: config.CLUB_EMAIL || "wyc@waikikiyachtclub.com"
     };
   }
@@ -242,7 +242,7 @@
       listening = false;
       mic.setAttribute("aria-pressed", "false");
       mic.textContent = "Speak";
-      addMessage("assistant", "I couldn't hear that. Type your question, or call (808) 753-3364.");
+      addMessage("assistant", "I couldn't hear that. Type your question, or contact the Foundation at (808) 829-9132.");
     });
     mic.addEventListener("click", function () {
       if (listening) {

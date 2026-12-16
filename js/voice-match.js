@@ -30,9 +30,9 @@
   }
 
   function contactLine(contacts) {
-    var phone = (contacts && contacts.phoneDisplay) || "(808) 753-3364";
+    var phone = (contacts && contacts.phoneDisplay) || "(808) 829-9132";
     var email = (contacts && contacts.email) || "wyc@waikikiyachtclub.com";
-    return " Call " + phone + " or email " + email + ".";
+    return " Contact the Foundation at " + phone + " or email " + email + ".";
   }
 
   function handoff(id, text, contacts) {
@@ -80,7 +80,7 @@
         intent: "unknown",
         id: "empty",
         handoff: null,
-        text: "Ask a question about the three-hour introductory sailing lesson, or call (808) 753-3364."
+        text: "Ask a question about the three-hour introductory sailing lesson, or contact the Foundation at (808) 829-9132."
       };
     }
 

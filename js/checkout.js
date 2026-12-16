@@ -18,9 +18,9 @@
   if (modeNote) {
     modeNote.hidden = false;
     if (stripeReady) {
-      modeNote.textContent = "Secure payment by Stripe. Card numbers are entered on Stripe, not on this page. This form emails Anna your gift details first.";
+      modeNote.textContent = "Secure payment by Stripe. Card numbers are entered on Stripe, not on this page. This form emails your gift details first.";
     } else {
-      modeNote.textContent = "Secure card payment is not open yet. This form emails Anna your gift details, and she will call to take payment. Card numbers are never entered on this page.";
+      modeNote.textContent = "Secure card payment is not open yet. This form emails your gift details. Contact the Foundation at (808) 829-9132 to complete payment. Card numbers are never entered on this page.";
     }
   }
 
@@ -47,7 +47,7 @@
     ok = fieldError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? "" : "Enter a valid email for the buyer.") && ok;
     ok = fieldError(recipient, recipient.value.trim().length ? "" : "Enter the recipient’s name.") && ok;
     var qty = Number(quantity.value);
-    ok = fieldError(quantity, qty >= 1 && qty <= 10 ? "" : "Enter a quantity from 1 to 10. For a larger order, call (808) 753-3364.") && ok;
+    ok = fieldError(quantity, qty >= 1 && qty <= 10 ? "" : "Enter a quantity from 1 to 10. For a larger order, contact the Foundation at (808) 829-9132.") && ok;
     var deliverySlot = form.querySelector("[data-error-for='delivery']");
     if (!delivery) {
       ok = false;
@@ -92,7 +92,7 @@
     fields["Membership"] = "not required";
     fields["Payment"] = stripeReady
       ? "Card numbers are entered on Stripe, not in this email. Reference: " + orderRef
-      : "Stripe checkout is not connected. Anna will call to take payment. No card number was collected.";
+      : "Stripe checkout is not connected. Contact the Foundation at (808) 829-9132 to complete payment. No card number was collected.";
     fields["Order by"] = "December 25 for holiday delivery";
     if (orderRef) fields["Reference"] = orderRef;
     var utm = window.WYCUtm ? window.WYCUtm.load() : {};
@@ -103,8 +103,8 @@
   }
 
   function phoneLink() {
-    var display = config.GIFT_PHONE_DISPLAY || "(808) 753-3364";
-    var tel = config.GIFT_PHONE_TEL || "+18087533364";
+    var display = config.GIFT_PHONE_DISPLAY || "(808) 829-9132";
+    var tel = config.GIFT_PHONE_TEL || "+18088299132";
     return "<a href='tel:" + tel + "'>" + display + "</a>";
   }
 
@@ -149,13 +149,13 @@
     if (stripeReady && stripeUrl()) {
       showMessage(
         "Request sent",
-        "<p><strong>Your gift details were emailed to Anna.</strong> Continue to secure payment by Stripe. Card numbers are entered on Stripe, not on this page.</p><p>Questions? Call Anna at " + phoneLink() + ".</p>",
+        "<p><strong>Your gift details were emailed.</strong> Continue to secure payment by Stripe. Card numbers are entered on Stripe, not on this page.</p><p>Contact the Foundation at " + phoneLink() + ".</p>",
         true
       );
     } else {
       showMessage(
         "Request sent",
-        "<p><strong>Your gift details were emailed to Anna.</strong> She will call to take payment. You can also call Anna at " + phoneLink() + ". Card numbers are never entered on this page.</p>",
+        "<p><strong>Your gift details were emailed.</strong> Contact the Foundation at " + phoneLink() + " to complete payment. Card numbers are never entered on this page.</p>",
         false
       );
     }
@@ -164,7 +164,7 @@
   function showFailure() {
     showMessage(
       "We couldn’t send that email",
-      "<p>Nothing was charged. Please call Anna at " + phoneLink() + " to order or ask a question.</p>",
+      "<p>Nothing was charged. Please contact the Foundation at " + phoneLink() + " to order or ask a question.</p>",
       false
     );
   }

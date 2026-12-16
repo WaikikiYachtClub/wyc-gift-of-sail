@@ -8,7 +8,7 @@ require("../js/analytics.js");
 require("../js/utm.js");
 
 const faq = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/faq.json"), "utf8"));
-const contacts = { phoneDisplay: "(808) 753-3364", email: "wyc@waikikiyachtclub.com" };
+const contacts = { phoneDisplay: "(808) 829-9132", email: "wyc@waikikiyachtclub.com" };
 
 function ask(message) {
   return global.WYCVoiceMatch.respond(message, faq, contacts);
@@ -30,7 +30,7 @@ test("no membership is required", () => {
 test("phone orders use the gift number", () => {
   const result = ask("What is the phone number to order?");
   assert.equal(result.id, "where");
-  assert.match(result.text, /\(808\) 753-3364/);
+  assert.match(result.text, /\(808\) 829-9132/);
 });
 
 test("one certificate covers up to 5 people", () => {
@@ -63,7 +63,7 @@ test("does not promise a refund", () => {
   const result = ask("Can I get a refund if plans change?");
   assert.equal(result.handoff, "refund");
   assert.match(result.text, /can't promise a refund/i);
-  assert.match(result.text, /\(808\) 753-3364/);
+  assert.match(result.text, /\(808\) 829-9132/);
   assert.doesNotMatch(result.text, /yes, you (will|can) get a refund/i);
 });
 

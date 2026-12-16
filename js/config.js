@@ -30,8 +30,8 @@ window.WYC_CONFIG = {
   CLUB_PHONE_DISPLAY: "(808) 955-4405",
   CLUB_PHONE_TEL: "+18089554405",
   /** Gift of Sail questions and phone orders. The club desk number stays CLUB_PHONE_*. */
-  GIFT_PHONE_DISPLAY: "(808) 753-3364",
-  GIFT_PHONE_TEL: "+18087533364",
+  GIFT_PHONE_DISPLAY: "(808) 829-9132",
+  GIFT_PHONE_TEL: "+18088299132",
 
   ADDRESS_STREET: "1599 Ala Moana Blvd",
   ADDRESS_LOCALITY: "Honolulu",
