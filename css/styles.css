@@ -197,65 +197,89 @@ h1, h2, h3 {
 .hero {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
+  min-height: calc(100svh - var(--header));
   color: var(--white);
   background: var(--deep);
   overflow: hidden;
 }
 
-.hero__media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  max-height: min(72vh, 860px);
-  margin: 0;
-}
-
-.hero__shade { display: none; }
-
-.hero__media::after {
-  content: "";
+.hero__media,
+.hero__shade {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(16, 32, 51, 0.02) 55%, rgba(16, 32, 51, 0.22) 100%);
 }
 
 .hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: 68% 62%;
+}
+
+.hero__shade {
+  background:
+    linear-gradient(90deg, rgba(10, 22, 36, 0.88) 0%, rgba(10, 22, 36, 0.72) 42%, rgba(10, 22, 36, 0.18) 68%, rgba(10, 22, 36, 0.05) 100%),
+    linear-gradient(180deg, rgba(10, 22, 36, 0.15) 0%, rgba(10, 22, 36, 0.55) 100%);
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  width: min(var(--wrap), calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 2.2rem 0 2.6rem;
+  width: min(40rem, calc(100% - 3rem));
+  margin: 0;
+  margin-left: max(1.25rem, calc((100% - var(--wrap)) / 2));
+  padding: 1.5rem 0 2rem;
 }
 
-.hero .eyebrow { color: #f0b56a; }
+.hero__trust {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.hero__burgee { width: 46px; height: auto; flex: none; }
+
+.hero__quote {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #f7f1e6;
+}
+
+.stars { color: #f0b56a; letter-spacing: 0.08em; margin-right: 0.25rem; }
 
 .hero h1 {
-  max-width: 11em;
-  margin: 0 0 0.8rem;
-  font-size: clamp(2.7rem, 7vw, 5.4rem);
+  max-width: 12em;
+  margin: 0 0 0.55rem;
+  font-size: clamp(2.35rem, 4.4vw, 4.15rem);
   color: var(--white);
 }
 
-.hero__dek {
-  max-width: 28rem;
-  margin: 0 0 1rem;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  line-height: 1.35;
+.hero__support {
+  max-width: 36rem;
+  margin: 0 0 0.85rem;
+  color: #f4efe6;
+  font-size: 1.05rem;
 }
 
-.hero__support {
-  max-width: 38rem;
-  margin: 0 0 1.4rem;
-  color: #f4efe6;
+.hero__support a,
+.hero__quote a,
+.hero__call { color: #fff; }
+
+.hero__offer {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+}
+
+.hero__offer strong { font-size: 1.35rem; }
+
+.hero__offer span {
+  display: inline-block;
+  margin-left: 0.45rem;
+  color: #f0b56a;
+  font-weight: 650;
 }
 
 .hero__actions {
@@ -304,11 +328,9 @@ h1, h2, h3 {
 }
 
 .hero__call {
-  margin: 0.85rem 0 0;
-  font-weight: 600;
+  font-weight: 650;
+  text-underline-offset: 0.18em;
 }
-
-.hero__call a { color: #fff; }
 
 .quote-inline {
   margin: 1.4rem 0 0;
@@ -771,15 +793,27 @@ legend { font-weight: 600; padding: 0; }
   .sticky-cta .price-pill { border-color: rgba(255,255,255,0.4); font-size: 0.78rem; padding: 0.55rem 0.5rem; }
   .voice-launcher { bottom: 5.3rem; }
   .voice-panel { bottom: 9.2rem; max-height: calc(100svh - 12rem); }
-  .hero { min-height: 0; }
-  .hero__media { max-height: none; }
-  .hero h1 { font-size: clamp(2.45rem, 12vw, 3.4rem); }
-  .hero__content { padding: 1.35rem 0 1.2rem; }
-  .hero__support { font-size: 1rem; }
-  .hero__meta { margin-right: 4.25rem; }
-  .hero__meta li:nth-child(n+3) { display: none; }
-  .hero__call { margin-top: 0.35rem; margin-bottom: 0.2rem; }
-  .hero__credit { display: none; }
+  .hero { min-height: calc(100svh - var(--header)); }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(10, 22, 36, 0.2) 0%, rgba(10, 22, 36, 0.28) 28%, rgba(10, 22, 36, 0.88) 58%, rgba(10, 22, 36, 0.94) 100%);
+  }
+  .hero__media img { object-position: center 62%; }
+  .hero h1 { font-size: clamp(2rem, 8.4vw, 2.55rem); }
+  .hero__content {
+    width: calc(100% - 5.2rem);
+    margin-left: 0.7rem;
+    padding: 0 0 5.6rem;
+  }
+  .hero__trust { align-items: flex-start; }
+  .hero__quote { font-size: 0.82rem; }
+  .hero__support { font-size: 0.98rem; margin-bottom: 0.65rem; }
+  .hero__offer { font-size: 0.98rem; }
+  .hero__offer strong { display: block; }
+  .hero__offer span { margin-left: 0; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .button,
+  .hero__call { text-align: center; }
   .voice-launcher {
     right: 0.8rem;
     bottom: 5.15rem;
