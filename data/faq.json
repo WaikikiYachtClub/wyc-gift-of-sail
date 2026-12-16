@@ -1,84 +1,90 @@
 {
-  "assistantDisclosure": "I'm an automated assistant for Gift of Sail. I answer from Waikiki Yacht Club's approved questions. I can't take payment, choose a lesson date, or see whether an order was paid.",
+  "assistantDisclosure": "I'm an automated assistant for Gift of Sail. I answer from Waikiki Yacht Club's approved questions. I can't take a card number, choose a sail date, or see whether an order was paid.",
   "unknownAnswer": "I don't have that in the approved answers. Our team will confirm.",
   "items": [
     {
       "id": "what-is-it",
       "question": "What is Gift of Sail?",
-      "keywords": ["what is the gift", "what am i buying", "what is gift of sail", "what is this", "introductory lesson", "three-hour", "three hour", "what do i get"],
-      "answer": "Gift of Sail is a three-hour introductory sailing lesson at Waikiki Yacht Club in Honolulu. No membership is required. One certificate covers up to 5 people. The all-in price is $600 + tax. You give a certificate. The recipient arranges the lesson date later with the sailing team. Call (808) 753-3364 to order or ask a question."
+      "keywords": ["what is the gift", "what am i buying", "what is gift of sail", "what is this", "j/7", "j7", "holiday"],
+      "answer": "Gift of Sail is the Waikiki Yacht Club J/7 Sailing Experience. It is a three-hour morning or afternoon sail for up to five guests, with an introductory sailing lesson from a US Sailing certified coach. The price on this page is $600 + tax. No membership is required. Gift certificates can be emailed or printed. Order by December 25 for holiday delivery. Questions? Call Anna at (808) 753-3364."
     },
     {
       "id": "not-a-trip",
       "question": "Is this a sightseeing trip?",
-      "keywords": ["sightseeing", "boat tour", "just a sail"],
-      "answer": "No. This gift is a three-hour introductory sailing lesson. It is a lesson, not a sightseeing trip."
+      "keywords": ["sightseeing", "boat tour", "your course", "diamond head", "relax"],
+      "answer": "This gift is a three-hour morning or afternoon sail for up to five guests. Your course, your choice: sail to Diamond Head or anywhere along the Waikiki shore. An introductory sailing lesson with a US Sailing certified coach is included, and it is optional along the way. You can take the helm and trim the sails, or simply relax."
     },
     {
       "id": "no-date-at-purchase",
       "question": "Do I pick a sailing date when I buy?",
-      "keywords": ["pick a date", "choose a date", "select a date", "date when i buy", "date at checkout", "do i have to pick", "schedule when i buy", "no date"],
-      "answer": "No. The gift does not include a sailing date. You are not asked to choose one. After you give the certificate, the recipient arranges an available date with the sailing team."
+      "keywords": ["pick a date", "choose a date", "select a date", "morning or afternoon", "december 25", "holiday delivery"],
+      "answer": "This form does not ask you to choose the morning or afternoon. Order by December 25 for holiday delivery. Call Anna at (808) 753-3364 to arrange the sail."
     },
     {
       "id": "how-it-works",
       "question": "How does the gift work?",
       "keywords": ["how does it work", "how it works", "how do i gift", "steps", "certificate then"],
-      "answer": "You request or buy the three-hour introductory lesson, receive a certificate by email or print, and give it when you are ready. The recipient then schedules the lesson with the sailing team. A sailing date is not chosen at purchase."
+      "answer": "You order the J/7 Sailing Experience. Gift certificates can be emailed or printed for giving. No membership is required. Order by December 25 for holiday delivery. Questions? Call Anna at (808) 753-3364."
     },
     {
       "id": "included",
       "question": "What is included?",
-      "keywords": ["included", "what do they get", "what's included", "what is included", "come with"],
-      "answer": "A three-hour introductory sailing lesson at Waikiki Yacht Club. No membership is required. One certificate covers up to 5 people. The all-in price is $600 + tax. You also get a certificate you can email or print, and the recipient schedules the lesson later. Weather and refund terms are not confirmed on this page yet. Our team will confirm those before payment."
+      "keywords": ["included", "what do they get", "what's included", "what is included", "come with", "pupus", "club pass", "coach"],
+      "answer": "The gift includes a three-hour morning or afternoon sail for up to five guests; an introductory sailing lesson, including a US Sailing certified coach; your course, your choice, sail to Diamond Head or anywhere along the Waikiki shore; an optional sailing lesson along the way, take the helm and trim the sails, or simply relax; pupus and drinks on the club's wharf after the sail; and a club pass for the rest of the day. The price on this page is $600 + tax."
     },
     {
       "id": "price",
       "question": "What does it cost?",
-      "keywords": ["price", "cost", "how much", "tbd", "expensive", "fee"],
-      "answer": "The all-in price for the three-hour introductory sailing lesson is $600 + tax."
+      "keywords": ["price", "cost", "how much", "600", "expensive", "fee"],
+      "answer": "The Waikiki Yacht Club J/7 Sailing Experience is listed at $600. This page shows the price as $600 + tax."
     },
     {
       "id": "who",
       "question": "Who can use the gift?",
-      "keywords": ["who can", "who is it for", "eligibility", "redeem", "member", "membership", "non-member", "nonmember", "who qualifies", "public"],
-      "answer": "No membership is required. Gift of Sail is open to club members and to the public. One certificate covers up to 5 people for the three-hour introductory sailing lesson. Adult classes and youth sailing are separate programs with their own registration."
+      "keywords": ["who can", "who is it for", "eligibility", "redeem", "member", "membership", "non-member", "nonmember", "who qualifies"],
+      "answer": "No membership is required. The sail is for up to five guests. Questions? Call Anna at (808) 753-3364."
     },
     {
       "id": "how-many",
       "question": "How many people does one certificate cover?",
-      "keywords": ["how many people", "how many sailors", "party size", "group size", "covers", "one person", "for two"],
-      "answer": "One Gift of Sail certificate covers up to 5 people for the three-hour introductory sailing lesson."
+      "keywords": ["how many people", "how many guests", "how many sailors", "party size", "group size", "covers", "five guests", "for two"],
+      "answer": "The gift is a three-hour morning or afternoon sail for up to five guests."
     },
     {
       "id": "delivery",
       "question": "How and when does the certificate arrive?",
-      "keywords": ["certificate arrive", "email or print", "delivery", "when does it arrive", "how do i receive", "printed", "e-mail", "email the certificate"],
-      "answer": "You can ask for the certificate by email or as a version you can print. You give it when you are ready. Until payment is open, this page sends a request to the club desk. That request is not a paid order, and delivery timing is confirmed by the desk."
+      "keywords": ["certificate arrive", "email or print", "delivery", "when does it arrive", "how do i receive", "printed", "holiday"],
+      "answer": "Gift certificates can be emailed or printed for giving. Order by December 25 for holiday delivery. Questions? Call Anna at (808) 753-3364."
+    },
+    {
+      "id": "proceeds",
+      "question": "Where do the proceeds go?",
+      "keywords": ["proceeds", "foundation", "whaler", "where the money", "boston whaler", "education foundation"],
+      "answer": "Proceeds go to the WYC Education Foundation and help toward purchasing a 17-foot Boston Whaler Montauk coach/chase boat. Learn more at https://waikikisailing.org/."
     },
     {
       "id": "terms",
       "question": "What are the terms?",
       "keywords": ["terms", "expiration", "expire", "transfer", "blackout", "policy", "cancel", "cancellation"],
-      "answer": "Weather, rescheduling, refund, transfer, and expiration terms are not published on this page yet. Our team will confirm them before payment. I can't promise a refund or a new date."
+      "answer": "Weather, rescheduling, refund, transfer, and expiration terms are not on the revised flyer. I can't promise a refund or a new date. Call Anna at (808) 753-3364."
     },
     {
       "id": "regular-class",
       "question": "I want a class for myself",
-      "keywords": ["for myself", "learn to sail yourself", "adult sailing", "regular class", "january class", "my own class", "sign up for class", "youth sailing"],
-      "answer": "Classes for yourself are separate from this gift. See the adult sailing program at waikikiyachtclub.com/adult-sailing-lessons for confirmed sessions, cost, and requirements. Youth sailing has its own registration. Don't use the gift form to enroll in a class."
+      "keywords": ["for myself", "learn to sail yourself", "rs zest", "zest", "six weeks", "six hours", "keelboat", "private lessons"],
+      "answer": "Prefer to learn? Use the gift for lessons instead: six weeks of hands-on private lessons for one person on the club's RS Zest dinghies, or six hours of private J/7 keelboat lessons for a couple. See adult sailing classes at https://www.waikikiyachtclub.com/adult-sailing-lessons. Those lessons are not sold through this gift form."
     },
     {
       "id": "where",
       "question": "Where is Waikiki Yacht Club?",
-      "keywords": ["address", "where is", "where are you", "location", "phone", "call", "email the club", "directions"],
-      "answer": "Call (808) 753-3364 to order Gift of Sail or ask a question. Waikiki Yacht Club is at 1599 Ala Moana Blvd, Honolulu, HI 96814. The club desk phone is (808) 955-4405 and the desk email is wyc@waikikiyachtclub.com. The sailing team email published on the club site is adultsailing@waikikiyachtclub.com."
+      "keywords": ["address", "where is", "where are you", "location", "phone", "call anna", "directions"],
+      "answer": "Questions? Call Anna at (808) 753-3364. Waikiki Yacht Club is at 1599 Ala Moana Blvd, Honolulu, HI 96814. Adult sailing classes are at https://www.waikikiyachtclub.com/adult-sailing-lessons. The club desk phone is (808) 955-4405 and the desk email is wyc@waikikiyachtclub.com."
     },
     {
       "id": "payment-how",
       "question": "How do I pay?",
-      "keywords": ["how do i pay", "how to pay", "checkout", "stripe", "credit card", "pay now", "purchase"],
-      "answer": "This page does not collect card numbers. Until a hosted checkout link is connected, use Request your gift certificate or call (808) 753-3364 to order. The email request does not take payment. When checkout is open, card payment happens on the hosted payment page, not in this chat."
+      "keywords": ["how do i pay", "how to pay", "checkout", "stripe", "credit card", "pay now", "purchase", "card number"],
+      "answer": "Do not type a card number here. Card payment, when it is open, happens on Stripe's secure page. Until that link is connected, submit the request and Anna will call to take payment. You can also call Anna at (808) 753-3364."
     }
   ]
 }

@@ -168,7 +168,8 @@
     var direct = [
       { id: "price", test: /\b(price|cost|how much|tbd)\b/ },
       { id: "no-date-at-purchase", test: /\b(pick|choose|select)\b.*\bdate\b|\bdate\b.*\b(buy|purchase|checkout)\b/ },
-      { id: "not-a-trip", test: /\b(sightseeing|charter|cruise|boat tour)\b/ },
+      { id: "proceeds", test: /\b(proceeds|foundation|whaler|where does (the|my) money)\b/ },
+      { id: "not-a-trip", test: /\b(sightseeing|charter|cruise|boat tour|diamond head|your course)\b/ },
       { id: "who", test: /\b(who can|eligibility|who is it for|redeem|membership|non-?member|non member)\b/ },
       { id: "how-many", test: /\b(how many (people|sailors)|party size|does it cover|certificate cover)\b/ },
       { id: "included", test: /\b(included|what do they get|come with)\b/ },

@@ -198,7 +198,6 @@ h1, h2, h3 {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   color: var(--white);
   background: var(--deep);
   overflow: hidden;
@@ -206,29 +205,27 @@ h1, h2, h3 {
 
 .hero__media {
   position: relative;
-  width: 100%;
   aspect-ratio: 16 / 9;
-  flex: none;
+  width: 100%;
+  max-height: min(72vh, 860px);
+  margin: 0;
+}
+
+.hero__shade { display: none; }
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 32, 51, 0.02) 55%, rgba(16, 32, 51, 0.22) 100%);
 }
 
 .hero__media img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-}
-
-.hero__shade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: linear-gradient(180deg, rgba(16, 32, 51, 0.2) 0%, rgba(16, 32, 51, 0) 22%, rgba(16, 32, 51, 0) 93%, var(--deep) 100%);
-  pointer-events: none;
+  object-position: center 58%;
 }
 
 .hero__content {
@@ -236,7 +233,7 @@ h1, h2, h3 {
   z-index: 1;
   width: min(var(--wrap), calc(100% - 2rem));
   margin: 0 auto;
-  padding: 1.35rem 0 2.75rem;
+  padding: 2.2rem 0 2.6rem;
 }
 
 .hero .eyebrow { color: #f0b56a; }
@@ -517,6 +514,36 @@ legend { font-weight: 600; padding: 0; }
 
 .hint { color: var(--ink-soft); font-size: 0.92rem; margin: 0.2rem 0 0; }
 
+.secure-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1rem;
+  background: #eef6f2;
+  border: 1px solid #1f6b45;
+  color: var(--ink);
+}
+
+.secure-step__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-weight: 700;
+  color: #145c38;
+}
+
+.secure-step p { margin: 0; }
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .request-preview {
   white-space: pre-wrap;
   background: var(--paper);
@@ -745,8 +772,9 @@ legend { font-weight: 600; padding: 0; }
   .voice-launcher { bottom: 5.3rem; }
   .voice-panel { bottom: 9.2rem; max-height: calc(100svh - 12rem); }
   .hero { min-height: 0; }
+  .hero__media { max-height: none; }
   .hero h1 { font-size: clamp(2.45rem, 12vw, 3.4rem); }
-  .hero__content { padding: 1.15rem 0 1.5rem; }
+  .hero__content { padding: 1.35rem 0 1.2rem; }
   .hero__support { font-size: 1rem; }
   .hero__meta { margin-right: 4.25rem; }
   .hero__meta li:nth-child(n+3) { display: none; }

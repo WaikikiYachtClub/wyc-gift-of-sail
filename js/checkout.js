@@ -9,7 +9,8 @@
   if (!form || !window.WYC_CONFIG) return;
 
   var config = window.WYC_CONFIG;
-  var stripeReady = typeof config.STRIPE_CHECKOUT_URL === "string" && config.STRIPE_CHECKOUT_URL.indexOf("http") === 0;
+  var stripeUrlRaw = (config.STRIPE_CHECKOUT_URL || "").trim();
+  var stripeReady = stripeUrlRaw.indexOf("https://") === 0;
   var status = document.getElementById("checkout-status");
   var submit = document.getElementById("gift-submit");
   var modeNote = document.getElementById("checkout-mode");
@@ -17,9 +18,9 @@
   if (modeNote) {
     modeNote.hidden = false;
     if (stripeReady) {
-      modeNote.textContent = "Card payment happens on the club’s hosted checkout page. This form does not collect a card number. Email the gift details to the desk so the certificate can be matched to the payment.";
+      modeNote.textContent = "Secure payment by Stripe. Card numbers are entered on Stripe, not on this page. This form emails Anna your gift details first.";
     } else {
-      modeNote.textContent = "Payment is not open on this page. Request your gift certificate emails the club. It does not take payment and it does not reserve a lesson date.";
+      modeNote.textContent = "Secure card payment is not open yet. This form emails Anna your gift details, and she will call to take payment. Card numbers are never entered on this page.";
     }
   }
 
@@ -90,8 +91,10 @@
     fields["Covers"] = "up to 5 people";
     fields["Membership"] = "not required";
     fields["Payment"] = stripeReady
-      ? "Hosted checkout is configured separately. No card number was collected on this page."
-      : "This is not a paid order. No card number was collected and no lesson date was chosen.";
+      ? "Card numbers are entered on Stripe, not in this email. Reference: " + orderRef
+      : "Stripe checkout is not connected. Anna will call to take payment. No card number was collected.";
+    fields["Order by"] = "December 25 for holiday delivery";
+    if (orderRef) fields["Reference"] = orderRef;
     var utm = window.WYCUtm ? window.WYCUtm.load() : {};
     Object.keys(utm).forEach(function (key) {
       if (utm[key]) fields[key] = utm[key];
@@ -105,11 +108,16 @@
     return "<a href='tel:" + tel + "'>" + display + "</a>";
   }
 
+  var orderRef = "";
+
   function stripeUrl() {
+    if (!stripeReady) return "";
     var utm = window.WYCUtm ? window.WYCUtm.load() : {};
-    var url = window.WYCUtm ? window.WYCUtm.appendToUrl(config.STRIPE_CHECKOUT_URL, utm) : config.STRIPE_CHECKOUT_URL;
+    var url = window.WYCUtm ? window.WYCUtm.appendToUrl(stripeUrlRaw, utm) : stripeUrlRaw;
     var parsed = new URL(url);
     if (form.buyer_email.value.trim()) parsed.searchParams.set("prefilled_email", form.buyer_email.value.trim());
+    if (orderRef) parsed.searchParams.set("client_reference_id", orderRef);
+    if (parsed.protocol !== "https:") return "";
     return parsed.toString();
   }
 
@@ -122,7 +130,7 @@
       var link = document.createElement("a");
       link.className = "button button--navy";
       link.href = stripeUrl();
-      link.textContent = "Continue to secure checkout";
+      link.textContent = "Secure payment by Stripe";
       link.addEventListener("click", function () {
         if (window.WYCAnalytics) {
           window.WYCAnalytics.track("stripe_redirect", {
@@ -138,23 +146,36 @@
   }
 
   function showSuccess() {
-    showMessage(
-      "Request sent",
-      "<p><strong>Your gift certificate request was emailed to the club.</strong> This is not a payment, and no lesson date is held. The club will follow up at the email you entered.</p><p>To order by phone, call " + phoneLink() + ".</p>",
-      true
-    );
+    if (stripeReady && stripeUrl()) {
+      showMessage(
+        "Request sent",
+        "<p><strong>Your gift details were emailed to Anna.</strong> Continue to secure payment by Stripe. Card numbers are entered on Stripe, not on this page.</p><p>Questions? Call Anna at " + phoneLink() + ".</p>",
+        true
+      );
+    } else {
+      showMessage(
+        "Request sent",
+        "<p><strong>Your gift details were emailed to Anna.</strong> She will call to take payment. You can also call Anna at " + phoneLink() + ". Card numbers are never entered on this page.</p>",
+        false
+      );
+    }
   }
 
   function showFailure() {
     showMessage(
       "We couldn’t send that email",
-      "<p>Nothing was charged, and no lesson date is held. Please call " + phoneLink() + " to order or ask a question.</p>",
+      "<p>Nothing was charged. Please call Anna at " + phoneLink() + " to order or ask a question.</p>",
       false
     );
   }
 
+  function honeyFilled() {
+    var honey = form.querySelector("input[name='_honey']");
+    return !!(honey && honey.value.trim());
+  }
+
   function sendRequest() {
-    var orderEmail = config.ORDER_EMAIL || "aanderson@waikikiyachtclub.com";
+    var orderEmail = config.ORDER_EMAIL || "annakala@hawaii.edu";
     var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(orderEmail);
     return fetch(endpoint, {
       method: "POST",
@@ -177,6 +198,11 @@
     }
     if (!submit || submit.disabled) return;
     var originalLabel = submit.textContent;
+    if (honeyFilled()) {
+      showSuccess();
+      return;
+    }
+    orderRef = "gos-" + Date.now().toString(36);
     submit.disabled = true;
     submit.textContent = "Sending…";
     var delivery = deliveryValue() === "Print" ? "print" : "email";

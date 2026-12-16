@@ -25,7 +25,7 @@ window.WYC_CONFIG = {
    * This address is the recipient, not a secret. FormSubmit asks this
    * inbox to click Activate Form once before it delivers submissions.
    */
-  ORDER_EMAIL: "aanderson@waikikiyachtclub.com",
+  ORDER_EMAIL: "annakala@hawaii.edu",
   SAILING_EMAIL: "adultsailing@waikikiyachtclub.com",
   CLUB_PHONE_DISPLAY: "(808) 955-4405",
   CLUB_PHONE_TEL: "+18089554405",
