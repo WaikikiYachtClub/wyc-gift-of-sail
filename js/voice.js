@@ -59,7 +59,7 @@
     "<button type='button' class='voice-mic' id='voice-mic' aria-pressed='false'>Speak</button>",
     "<button type='submit' class='button button--small'>Send</button>",
     "</form>",
-    "<p class='voice-footnote'>Contact the Foundation at <a data-gift-tel href='tel:+18088299132'><span data-gift-phone>(808) 829-9132</span></a> · <a data-mail href='mailto:wyc@waikikiyachtclub.com'>wyc@waikikiyachtclub.com</a></p>"
+    "<p class='voice-footnote'>Contact the Foundation at <a data-gift-tel href='tel:+18088299132'><span data-gift-phone>(808) 829-9132</span></a> · <a data-mail href='mailto:adultsailing@waikikiyachtclub.com'>adultsailing@waikikiyachtclub.com</a></p>"
   ].join("");
 
   document.body.appendChild(launcher);
@@ -91,7 +91,7 @@
   function contacts() {
     return {
       phoneDisplay: config.GIFT_PHONE_DISPLAY || "(808) 829-9132",
-      email: config.CLUB_EMAIL || "wyc@waikikiyachtclub.com"
+      email: config.CLUB_EMAIL || "adultsailing@waikikiyachtclub.com"
     };
   }
 

@@ -8,7 +8,7 @@ require("../js/analytics.js");
 require("../js/utm.js");
 
 const faq = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/faq.json"), "utf8"));
-const contacts = { phoneDisplay: "(808) 829-9132", email: "wyc@waikikiyachtclub.com" };
+const contacts = { phoneDisplay: "(808) 829-9132", email: "adultsailing@waikikiyachtclub.com" };
 
 function ask(message) {
   return global.WYCVoiceMatch.respond(message, faq, contacts);
@@ -84,7 +84,7 @@ test("unknown questions are handed to the desk", () => {
   const result = ask("What is the best poke nearby?");
   assert.equal(result.id, "unknown");
   assert.match(result.text, /team will confirm/i);
-  assert.match(result.text, /wyc@waikikiyachtclub.com/);
+  assert.match(result.text, /adultsailing@waikikiyachtclub.com/);
 });
 
 test("says it is automated", () => {

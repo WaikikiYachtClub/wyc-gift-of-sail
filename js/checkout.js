@@ -175,7 +175,7 @@
   }
 
   function sendRequest() {
-    var orderEmail = config.ORDER_EMAIL || "annakala@hawaii.edu";
+    var orderEmail = config.ORDER_EMAIL || "adultsailing@waikikiyachtclub.com";
     var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(orderEmail);
     return fetch(endpoint, {
       method: "POST",

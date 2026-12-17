@@ -31,7 +31,7 @@
 
   function contactLine(contacts) {
     var phone = (contacts && contacts.phoneDisplay) || "(808) 829-9132";
-    var email = (contacts && contacts.email) || "wyc@waikikiyachtclub.com";
+    var email = (contacts && contacts.email) || "adultsailing@waikikiyachtclub.com";
     return " Contact the Foundation at " + phone + " or email " + email + ".";
   }
 

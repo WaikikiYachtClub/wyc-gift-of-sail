@@ -19,13 +19,13 @@ window.WYC_CONFIG = {
   PRICE_LABEL: "$600 + tax",
 
   CLUB_NAME: "Waikiki Yacht Club",
-  CLUB_EMAIL: "wyc@waikikiyachtclub.com",
+  CLUB_EMAIL: "adultsailing@waikikiyachtclub.com",
   /**
    * Gift certificate requests are emailed here from the static form.
    * This address is the recipient, not a secret. FormSubmit asks this
    * inbox to click Activate Form once before it delivers submissions.
    */
-  ORDER_EMAIL: "annakala@hawaii.edu",
+  ORDER_EMAIL: "adultsailing@waikikiyachtclub.com",
   SAILING_EMAIL: "adultsailing@waikikiyachtclub.com",
   CLUB_PHONE_DISPLAY: "(808) 955-4405",
   CLUB_PHONE_TEL: "+18089554405",
