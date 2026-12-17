@@ -28,6 +28,14 @@
     submit.textContent = stripeReady ? "Continue to secure checkout" : "Request your gift certificate";
   }
 
+  var orderEmail = config.ORDER_EMAIL || "adultsailing@waikikiyachtclub.com";
+  form.querySelectorAll("[data-order-email]").forEach(function (node) {
+    node.textContent = orderEmail;
+  });
+  form.querySelectorAll("a[data-order-mail]").forEach(function (node) {
+    node.href = "mailto:" + orderEmail;
+  });
+
   function fieldError(input, message) {
     var slot = form.querySelector("[data-error-for='" + input.id + "']");
     input.setAttribute("aria-invalid", message ? "true" : "false");
