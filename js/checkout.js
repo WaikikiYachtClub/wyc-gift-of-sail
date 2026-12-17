@@ -226,9 +226,13 @@
       var delivered = window.WYCEmail && window.WYCEmail.wasDelivered(data);
       if (delivered) {
         if (window.WYCAnalytics) window.WYCAnalytics.track("gift_request_emailed", { delivery: delivery, quantity: quantity });
-        showSuccess();
-        form.reset();
-        if (form.quantity) form.quantity.value = "1";
+        if (stripeReady && stripeUrl()) {
+          showSuccess();
+          form.reset();
+          if (form.quantity) form.quantity.value = "1";
+        } else {
+          window.location.assign("thank-you.html");
+        }
       } else {
         if (window.WYCAnalytics) window.WYCAnalytics.track("gift_request_email_failed", { delivery: delivery, quantity: quantity });
         showFailure();
