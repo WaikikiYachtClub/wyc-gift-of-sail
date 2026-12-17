@@ -29,12 +29,16 @@
   }
 
   var orderEmail = config.ORDER_EMAIL || "adultsailing@waikikiyachtclub.com";
+  form.action = "https://formsubmit.co/" + orderEmail;
+  form.method = "post";
   form.querySelectorAll("[data-order-email]").forEach(function (node) {
     node.textContent = orderEmail;
   });
   form.querySelectorAll("a[data-order-mail]").forEach(function (node) {
     node.href = "mailto:" + orderEmail;
   });
+  var priceField = form.querySelector("input[name='Price shown on the page']");
+  if (priceField && config.PRICE_LABEL) priceField.value = config.PRICE_LABEL;
 
   function fieldError(input, message) {
     var slot = form.querySelector("[data-error-for='" + input.id + "']");
@@ -182,6 +186,22 @@
     return !!(honey && honey.value.trim());
   }
 
+  function addUtmFields() {
+    var utm = window.WYCUtm ? window.WYCUtm.load() : {};
+    Object.keys(utm).forEach(function (key) {
+      if (!utm[key] || !/^utm_[a-z]+$/.test(key)) return;
+      var existing = form.querySelector("input[type='hidden'][data-utm='" + key + "']");
+      if (!existing) {
+        existing = document.createElement("input");
+        existing.type = "hidden";
+        existing.name = key;
+        existing.setAttribute("data-utm", key);
+        form.appendChild(existing);
+      }
+      existing.value = utm[key];
+    });
+  }
+
   function sendRequest() {
     var orderEmail = config.ORDER_EMAIL || "adultsailing@waikikiyachtclub.com";
     var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(orderEmail);
@@ -214,21 +234,21 @@
   }
 
   form.addEventListener("submit", function (event) {
-    event.preventDefault();
     if (!validate()) {
+      event.preventDefault();
       var first = form.querySelector("[aria-invalid='true']");
       if (first) first.focus();
       return;
     }
     if (!submit || submit.disabled) return;
-    var originalLabel = submit.textContent;
     if (honeyFilled()) {
+      event.preventDefault();
       showSuccess();
       return;
     }
-    orderRef = "gos-" + Date.now().toString(36);
-    submit.disabled = true;
-    submit.textContent = "Sending…";
+    var reply = form.querySelector("input[name='_replyto']");
+    if (reply) reply.value = form.buyer_email.value.trim();
+    addUtmFields();
     var delivery = deliveryValue() === "Print" ? "print" : "email";
     var quantity = Number(form.quantity.value);
     if (window.WYCAnalytics) {
@@ -238,6 +258,12 @@
         stripe_ready: stripeReady
       });
     }
+    if (!stripeReady) return;
+    event.preventDefault();
+    var originalLabel = submit.textContent;
+    orderRef = "gos-" + Date.now().toString(36);
+    submit.disabled = true;
+    submit.textContent = "Sending…";
     sendRequest().then(function (data) {
       var delivered = window.WYCEmail && window.WYCEmail.wasDelivered(data);
       if (delivered) {

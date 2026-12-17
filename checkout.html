@@ -71,7 +71,16 @@
           <p>Card numbers are entered on Stripe’s page, not here. Until a Stripe Payment Link is connected, contact the Foundation at (808) 829-9132 to complete payment.</p>
         </div>
         <div class="checkout-layout">
-          <form class="checkout-card" id="gift-form" novalidate>
+          <form class="checkout-card" id="gift-form" method="POST" action="https://formsubmit.co/adultsailing@waikikiyachtclub.com" novalidate>
+            <input type="hidden" name="_subject" value="Gift of Sail request">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://waikikiyachtclub.github.io/wyc-gift-of-sail/thank-you.html">
+            <input type="hidden" name="_replyto" value="">
+            <input type="hidden" name="Price shown on the page" value="$600 + tax">
+            <input type="hidden" name="Covers" value="up to 5 people">
+            <input type="hidden" name="Membership" value="not required">
+            <input type="hidden" name="Order by" value="December 25 for holiday delivery">
+            <input type="hidden" name="Payment" value="Stripe checkout is not connected. Contact the Foundation at (808) 829-9132 to complete payment. No card number was collected.">
             <p class="mode-note" id="checkout-mode">Secure card payment is not open yet. This form emails your gift details. Contact the Foundation at (808) 829-9132 to complete payment. Card numbers are never entered on this page.</p>
             <div class="hp" aria-hidden="true">
               <label for="company_website">Company website</label>
