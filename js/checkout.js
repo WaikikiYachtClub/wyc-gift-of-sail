@@ -185,15 +185,31 @@
   function sendRequest() {
     var orderEmail = config.ORDER_EMAIL || "adultsailing@waikikiyachtclub.com";
     var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(orderEmail);
-    return fetch(endpoint, {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (controller) controller.abort();
+        reject(new Error("timeout"));
+      }, 20000);
+    });
+    var request = fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(submissionFields())
+      body: JSON.stringify(submissionFields()),
+      signal: controller ? controller.signal : undefined
     }).then(function (response) {
       return response.json().catch(function () { return {}; });
+    });
+    return Promise.race([request, timeout]).then(function (data) {
+      clearTimeout(timer);
+      return data;
+    }, function (error) {
+      clearTimeout(timer);
+      throw error;
     });
   }
 
